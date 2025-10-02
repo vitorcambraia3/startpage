@@ -1,0 +1,615 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Catppuccin Mocha (Dark Theme) */
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-card: rgba(30, 30, 46, 0.85);
+  --text-primary: #cdd6f4;
+  --text-secondary: #bac2de;
+  --text-muted: #a6adc8;
+  --border-color: rgba(205, 214, 244, 0.15);
+  --accent-color: #cba6f7;
+  --accent-secondary: #f5c2e7;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --backdrop-blur: blur(20px);
+  
+  /* Cores específicas do Catppuccin */
+  --rosewater: #f5e0dc;
+  --flamingo: #f2cdcd;
+  --pink: #f5c2e7;
+  --mauve: #cba6f7;
+  --red: #f38ba8;
+  --maroon: #eba0ac;
+  --peach: #fab387;
+  --yellow: #f9e2af;
+  --green: #a6e3a1;
+  --teal: #94e2d5;
+  --sky: #89dceb;
+  --sapphire: #74c7ec;
+  --blue: #89b4fa;
+  --lavender: #b4befe;
+}
+
+/* Catppuccin Latte (Light Theme) - AJUSTADO */
+[data-theme="light"] {
+  --bg-primary: #eff1f5;
+  --bg-secondary: #e6e9ef;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --text-primary: #4c4f69;
+  --text-secondary: #5c5f77;
+  --text-muted: #6c6f85;
+  --border-color: rgba(76, 79, 105, 0.2);
+  --accent-color: #8839ef;
+  --accent-secondary: #ea76cb;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  
+  /* Cores específicas do Catppuccin Light */
+  --rosewater: #dc8a78;
+  --flamingo: #dd7878;
+  --pink: #ea76cb;
+  --mauve: #8839ef;
+  --red: #d20f39;
+  --maroon: #e64553;
+  --peach: #fe640b;
+  --yellow: #df8e1d;
+  --green: #40a02b;
+  --teal: #179299;
+  --sky: #04a5e5;
+  --sapphire: #209fb5;
+  --blue: #1e66f5;
+  --lavender: #7287fd;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  overflow: auto;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Fundo com wallpaper - DARK THEME */
+.wallpaper-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  transition: all 0.5s ease;
+}
+
+/* Blur para tema escuro */
+.wallpaper-background[data-theme="dark"] {
+  filter: blur(6px) brightness(0.8);
+  opacity: 0.8;
+}
+
+/* Blur para tema claro */
+.wallpaper-background[data-theme="light"] {
+  filter: blur(6px) brightness(1);
+  opacity: 0.8;
+}
+
+/* CONTAINER PRINCIPAL AUMENTADO */
+.app {
+  background: var(--bg-card);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  padding: 100px 150px;
+  width: 100%;
+  max-width: 1400px;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  margin: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 70px;
+}
+
+.date {
+  font-size: 17px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.time {
+  font-size: 52px;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+  margin-bottom: 35px;
+  font-weight: 300;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Instruções de atalhos */
+.shortcuts-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.shortcut-item {
+  font-size: 14px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+kbd {
+  background: rgba(128, 128, 128, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: 'Courier New', monospace;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Barra de Pesquisa */
+.search-container {
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 55px 16px 25px;
+  background: rgba(128, 128, 128, 0.15);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 17px;
+  outline: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-input:focus {
+  background: rgba(128, 128, 128, 0.2);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-color) 30%, transparent),
+              0 8px 20px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.search-close {
+  position: absolute;
+  right: 15px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.search-close:hover {
+  color: var(--red);
+  background: rgba(128, 128, 128, 0.2);
+  transform: scale(1.1);
+}
+
+.search-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 35px;
+  width: 100%;
+}
+
+/* SECTIONS AUMENTADAS */
+.section {
+  background: rgba(128, 128, 128, 0.1);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid var(--border-color);
+  min-height: 220px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.section:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.section-title {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  font-weight: 300;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Links com atalhos - AUMENTADOS */
+.section-item {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 12px 14px;
+  transition: all 0.3s ease;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(5px);
+}
+
+.shortcut-badge {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 8px;
+  padding: 5px 9px;
+  min-width: 20px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+
+.shortcut-dot {
+  font-size: 10px;
+  color: var(--text-muted);
+  min-width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.item-text {
+  flex: 1;
+}
+
+.section-item:hover {
+  color: var(--accent-color);
+  background: rgba(128, 128, 128, 0.15);
+  transform: translateX(5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.section-item:hover .shortcut-badge {
+  color: var(--accent-color);
+  background: rgba(128, 128, 128, 0.25);
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
+/* Cores específicas para cada seção baseadas no Catppuccin */
+.section:nth-child(1) .section-item:hover { color: var(--blue); }
+.section:nth-child(2) .section-item:hover { color: var(--green); }
+.section:nth-child(3) .section-item:hover { color: var(--peach); }
+.section:nth-child(4) .section-item:hover { color: var(--mauve); }
+.section:nth-child(5) .section-item:hover { color: var(--red); }
+
+.section:nth-child(1) .section-item:hover .shortcut-badge { color: var(--blue); border-color: var(--blue); }
+.section:nth-child(2) .section-item:hover .shortcut-badge { color: var(--green); border-color: var(--green); }
+.section:nth-child(3) .section-item:hover .shortcut-badge { color: var(--peach); border-color: var(--peach); }
+.section:nth-child(4) .section-item:hover .shortcut-badge { color: var(--mauve); border-color: var(--mauve); }
+.section:nth-child(5) .section-item:hover .shortcut-badge { color: var(--red); border-color: var(--red); }
+
+/* Ajustes específicos para melhor legibilidade no tema claro */
+[data-theme="light"] .app {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+}
+
+[data-theme="light"] .section {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .section:hover {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .section-item {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="light"] .section-item:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .search-input {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="light"] .search-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--accent-color);
+}
+
+[data-theme="light"] .shortcut-badge {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+[data-theme="light"] kbd {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Text shadows para melhor legibilidade */
+[data-theme="light"] .date,
+[data-theme="light"] .time,
+[data-theme="light"] .shortcut-item,
+[data-theme="light"] .section-title,
+[data-theme="light"] .search-hint {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsividade */
+@media (max-width: 1400px) {
+  .app {
+    max-width: 1200px;
+    padding: 45px 50px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  
+  .app {
+    max-width: 1100px;
+    padding: 40px 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 30px 35px;
+    max-width: 100%;
+    margin: 15px;
+  }
+  
+  .main-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+  
+  .header {
+    margin-bottom: 50px;
+  }
+  
+  .time {
+    font-size: 44px;
+    margin-bottom: 30px;
+  }
+  
+  .search-container {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 25px 20px;
+    margin: 10px;
+    border-radius: 20px;
+  }
+  
+  .main-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .section {
+    padding: 20px;
+    min-height: 200px;
+  }
+  
+  .time {
+    font-size: 36px;
+    margin-bottom: 25px;
+  }
+  
+  .search-input {
+    font-size: 16px;
+    padding: 14px 45px 14px 20px;
+  }
+  
+  /* Ajustes mobile para wallpapers */
+  .wallpaper-background[data-theme="dark"] {
+    filter: blur(6px) brightness(0.8);
+  }
+  
+  .wallpaper-background[data-theme="light"] {
+    filter: blur(4px) brightness(1.2);
+  }
+  
+  [data-theme="light"] .app {
+    background: rgba(255, 255, 255, 0.95);
+  }
+  
+  [data-theme="light"] .section {
+    background: rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Botão para trocar wallpaper */
+.wallpaper-changer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(128, 128, 128, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  color: var(--text-muted);
+}
+
+.wallpaper-changer:hover {
+  background: rgba(128, 128, 128, 0.3);
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: scale(1.1);
+}
+
+.wallpaper-changer:active {
+  transform: scale(0.95);
+}
+
+/* Indicador de wallpaper atual */
+.wallpaper-indicator {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  background: rgba(128, 128, 128, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+/* Ajustes para tema claro no botão */
+[data-theme="light"] .wallpaper-changer {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1.5px solid var(--border-color);
+}
+
+[data-theme="light"] .wallpaper-changer:hover {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--accent-color);
+}
+
+/* Transição suave para troca de wallpaper */
+.wallpaper-background {
+  transition: background-image 0.5s ease-in-out, filter 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+/* Responsividade para o botão */
+@media (max-width: 768px) {
+  .wallpaper-changer {
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+  }
+  
+  .wallpaper-changer svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wallpaper-changer {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+  
+  .wallpaper-changer svg {
+    width: 12px;
+    height: 12px;
+  }
+}
